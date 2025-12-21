@@ -25,6 +25,23 @@ const SEV_MAPPING = {
     'veryLow': 'INFO'
 }
 
+const railRoutePrefixes = [
+    'ESI',
+    'IWL',
+    'APS',
+    'CMB',
+    'NSN',
+    'WST',
+    'OLY',
+    'SCO',
+    'NTH',
+    'BMT',
+    'CCN',
+    'BNK',
+    'T3',
+    'T6'
+]
+
 const getMatchedAlerts = async () => {
     const cached = srvCache.get('cached');
     if(cached){
@@ -111,12 +128,17 @@ const getMatchedAlerts = async () => {
 
             // emojis
             const headerTranslations = lodash.get(entity, 'alert.headerText.translation', []);
-            const header = headerTranslations.find(v => v.language === 'en');
+            let header = headerTranslations.find(v => v.language === 'en');
 
             const cause = lodash.get(entity, 'alert.cause');
             const effect = lodash.get(entity, 'alert.effect');
 
             const isRail = agencyIds.has('SydneyTrains') || agencyIds.has('NSWTrains') || agencyIds.has('SMNW') || agencyIds.has('SLR') || agencyIds.has('LR');
+
+            const wholeSydneyTrainNetwork = railRoutePrefixes.every(prefix => !!existingEntities.find(r => r.routeId.startsWith(prefix)));
+            if(wholeSydneyTrainNetwork){
+                header = {text: 'Sydney Trains Network', language: 'en'};
+            }
 
             if(header){
                 const matchTxt = [header.text||'', descTxt||''].join('\n');
