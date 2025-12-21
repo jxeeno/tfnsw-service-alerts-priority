@@ -153,15 +153,15 @@ const getMatchedAlerts = async () => {
                 }else if(cause === 9 && effect === 6){ // 9 === 'MAINTENANCE', 6 === 'MODIFIED_SERVICE'
                     header.text = '🛠 ' + header.text.trim()
                 }else if(cause === 8){ // weather
-                    if(matchTxt.match(/(storm|rain)/)){
+                    if(matchTxt.match(/\b(storm|rain)\b/)){
                         header.text = '🌨 ' + header.text.trim()
-                    }else if(matchTxt.match(/(snow|ice)/)){
+                    }else if(matchTxt.match(/\b(snow|ice)\b/)){
                         header.text = '❄️ ' + header.text.trim()
-                    }else if(matchTxt.match(/(fog|mist)/)){
+                    }else if(matchTxt.match(/\b(fog|mist)\b/)){
                         header.text = '🌫 ' + header.text.trim()
-                    }else if(matchTxt.match(/(wind)/)){
+                    }else if(matchTxt.match(/\b(wind)\b/)){
                         header.text = '🌬 ' + header.text.trim()
-                    }else if(matchTxt.match(/(heat|hot)/)){
+                    }else if(matchTxt.match(/\b(heat|hot)\b/)){
                         header.text = '☀️ ' + header.text.trim()
                     }else{
                         header.text = '🌨 ' + header.text.trim()
