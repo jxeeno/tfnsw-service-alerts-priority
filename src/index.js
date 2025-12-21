@@ -153,7 +153,19 @@ const getMatchedAlerts = async () => {
                 }else if(cause === 9 && effect === 6){ // 9 === 'MAINTENANCE', 6 === 'MODIFIED_SERVICE'
                     header.text = '🛠 ' + header.text.trim()
                 }else if(cause === 8){ // weather
-                    header.text = '🌨 ' + header.text.trim()
+                    if(header.text.match(/(storm|rain)/)){
+                        header.text = '🌨 ' + header.text.trim()
+                    }else if(header.text.match(/(snow|ice)/)){
+                        header.text = '❄️ ' + header.text.trim()
+                    }else if(header.text.match(/(fog|mist)/)){
+                        header.text = '🌫 ' + header.text.trim()
+                    }else if(header.text.match(/(wind)/)){
+                        header.text = '🌬 ' + header.text.trim()
+                    }else if(header.text.match(/(heat|hot)/)){
+                        header.text = '☀️ ' + header.text.trim()
+                    }else{
+                        header.text = '🌨 ' + header.text.trim()
+                    }
                 }else if(effect === 6 || effect === 4 || matchTxt.match(/bus diversions?/)){ // modified_service or detour
                     header.text = '🔀 ' + header.text.trim()
                 }else if(cause === 6){ // accident
